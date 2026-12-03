@@ -380,6 +380,25 @@
       }
     });
   </script>
+  <!-- Feedback button: hidden on narrow screens while the donation form is on screen, so it never covers an amount or the submit button. -->
+  <style>
+    @media (max-width: 900px) {
+      .feedback-hidden .ar-fb-button {
+        visibility: hidden;
+        pointer-events: none;
+      }
+    }
+  </style>
+  <script>
+    (function () {
+      var donationForm = document.getElementById("donation-form");
+      if (!donationForm || !("IntersectionObserver" in window)) return;
+      new IntersectionObserver(function (entries) {
+        document.documentElement.classList.toggle("feedback-hidden", entries[0].isIntersecting);
+      }).observe(donationForm);
+    })();
+  </script>
+  <script src="https://agentsroom.dev/embed/widget.js" data-key="arp_21cb17c42757184e3e33b7941fad1c4e" data-label="Feedback" data-color="#002748" async></script>
 </body>
 
 </html>
